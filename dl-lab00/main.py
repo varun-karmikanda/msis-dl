@@ -1,5 +1,4 @@
-from src.data import test
+from src.data import get_data
 
 if __name__ == "__main__":
-    print("Hello")
-    test()
+    print(type(get_data()))
