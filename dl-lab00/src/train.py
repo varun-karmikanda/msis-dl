@@ -1,5 +1,13 @@
-from sklearn.model_selection import train_test_split
+from src.model import build_model
+import pickle
+from pathlib import Path
 
-def split_data(X, y, test_size=0.2, random_state=42):
-    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=test_size, random_state=random_state)
-    return X_train, X_test, y_train, y_test
+def train(X_train, y_train):
+    PATH = Path(__file__).resolve().parent.parent
+    MODEL_PATH = PATH / "models" / "model.pkl"
+    model = build_model()
+    model.fit(X_train, y_train)
+    
+    with open(MODEL_PATH, "wb") as f:
+        pickle.dump(model, f)
+    return model
