@@ -1,10 +1,8 @@
 from src.model import build_model
 import pickle
-from pathlib import Path
+from configs.config import MODEL_PATH
 
 def train(X_train, y_train):
-    PATH = Path(__file__).resolve().parent.parent
-    MODEL_PATH = PATH / "models" / "model.pkl"
     model = build_model()
     model.fit(X_train, y_train)
     
