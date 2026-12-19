@@ -1,11 +1,11 @@
 from src.model import build_model
-import pickle
-from configs.config import MODEL_PATH
+from src.utils import save_model, load_model
 
-def train(X_train, y_train):
+def train(X_train, y_train, re_train=False):
+    load_model(re_train)
+    
     model = build_model()
     model.fit(X_train, y_train)
     
-    with open(MODEL_PATH, "wb") as f:
-        pickle.dump(model, f)
+    save_model(model)
     return model

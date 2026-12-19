@@ -1,5 +1,10 @@
 from pathlib import Path
+import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-DATASET_PATH = ROOT / "data/income_data.csv"
-MODEL_PATH = ROOT / "models/model.pkl"
+
+with open(ROOT / "configs" / "config.yml") as f:
+    cfg = yaml.safe_load(f)
+
+DATA_PATH = ROOT / cfg["paths"]["data"]
+MODEL_PATH = ROOT / cfg["paths"]["model"]
