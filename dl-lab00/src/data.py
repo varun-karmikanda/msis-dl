@@ -4,8 +4,8 @@ from sklearn.model_selection import train_test_split
 def load_data(file_path):    
     data = pd.read_csv(file_path)
     
-    X = data[[data.columns[0]]]
-    y = data[[data.columns[1]]]
+    X = data[[data.columns[1]]]
+    y = data[[data.columns[2]]]
     
     return X, y
 

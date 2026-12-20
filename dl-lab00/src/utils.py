@@ -8,5 +8,6 @@ def load_model(re_train):
             return pickle.load(f)
 
 def save_model(model):
+    MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
     with open(MODEL_PATH, "wb") as f:
         pickle.dump(model, f)
